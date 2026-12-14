@@ -20,7 +20,7 @@
         <activity
             android:name=".QuizActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize|stateVisible" />
+            android:windowSoftInputMode="stateAlwaysHidden" />
 
         <activity
             android:name=".ResultActivity"

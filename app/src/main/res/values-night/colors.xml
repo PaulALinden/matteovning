@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mörkt läge: griffeltavla -->
+    <color name="paper">#1E2B28</color>
+    <color name="grid">#283834</color>
+    <color name="card">#26352F</color>
+    <color name="card_stroke">#33463F</color>
+    <color name="ink">#EEF2EA</color>
+    <color name="ink_muted">#A3B2AA</color>
+    <color name="primary">#7CC6BF</color>
+    <color name="primary_soft">#2E4A45</color>
+    <color name="on_primary">#10201E</color>
+    <color name="accent">#F2B27A</color>
+    <color name="accent_soft">#4A3A2C</color>
+    <color name="correct">#7DCB98</color>
+    <color name="correct_soft">#29443A</color>
+    <color name="wrong">#F08C86</color>
+    <color name="wrong_soft">#4A2F2E</color>
+</resources>

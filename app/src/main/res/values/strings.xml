@@ -1,30 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Matteövning</string>
-    <string name="subtitle">Öva aritmetik i din egen takt</string>
+    <string name="subtitle">Ta det lugnt – en uppgift i taget.</string>
+
+    <!-- Start -->
+    <string name="label_progress">Din progression</string>
+    <string name="stat_streak">dagar i rad</string>
+    <string name="stat_mastered">sitter</string>
+    <string name="stat_practice">att öva på</string>
+    <string name="progress_empty">Kör ditt första pass, så börjar appen lära sig vad du behöver öva mer på.</string>
+    <string name="review_weak">Repetera svåra (%1$d)</string>
     <string name="label_count">Antal uppgifter</string>
-    <string name="label_difficulty">Svårighetsgrad</string>
+    <string name="label_difficulty">Nivå</string>
     <string name="label_operations">Räknesätt</string>
+    <string name="op_power">x²</string>
     <string name="start">Starta</string>
     <string name="choose_operation">Välj minst ett räknesätt</string>
+    <string name="decrease">Färre uppgifter</string>
+    <string name="increase">Fler uppgifter</string>
+
+    <!-- Övning -->
+    <string name="close">Avsluta</string>
+    <string name="progress">%1$d av %2$d</string>
+    <string name="streak">🔥 %1$d</string>
     <string name="answer">Svara</string>
     <string name="next">Nästa</string>
     <string name="show_result">Visa resultat</string>
-    <string name="answer_hint">Ditt svar</string>
-    <string name="enter_answer">Skriv in ett heltal</string>
-    <string name="correct">Rätt! 👍</string>
-    <string name="wrong">Fel – rätt svar är %1$d</string>
-    <string name="progress">Uppgift %1$d av %2$d</string>
-    <string name="score">%1$d rätt</string>
-    <string name="result_title">Resultat</string>
-    <string name="result_score">%1$d / %2$d</string>
-    <string name="result_percent">%1$d %% rätt</string>
+    <string name="answer_placeholder">?</string>
+    <string name="correct_time">Rätt! · %1$s</string>
+    <string name="wrong">Rätt svar: %1$s</string>
+    <string name="backspace">Radera</string>
+    <string name="sign">Byt tecken</string>
+    <string name="quit_title">Avsluta passet?</string>
+    <string name="quit_message">Det du hunnit svara på sparas i din progression.</string>
+    <string name="quit_yes">Avsluta</string>
+    <string name="quit_no">Fortsätt öva</string>
+    <string name="review_label">Repetition</string>
+
+    <!-- Resultat -->
+    <string name="result_ring_label">rätt</string>
+    <string name="stat_avg_time">snittid</string>
+    <string name="stat_best_streak">bästa svit</string>
+    <string name="stat_percent">träffsäkerhet</string>
+    <string name="percent">%1$d %%</string>
     <string name="mistakes_title">Att öva mer på</string>
-    <string name="mistake_line">%1$s %2$d  (du svarade %3$d)</string>
+    <string name="you_answered">du: %1$s</string>
+    <string name="review_mistakes">Öva på missarna (%1$d)</string>
     <string name="play_again">Kör igen</string>
-    <string name="change_settings">Ändra inställningar</string>
-    <string name="msg_perfect">Perfekt, alla rätt! 🎉</string>
+    <string name="home">Till start</string>
+    <string name="msg_perfect">Alla rätt! 🎉</string>
     <string name="msg_great">Riktigt bra jobbat!</string>
-    <string name="msg_ok">Bra kämpat – fortsätt öva!</string>
-    <string name="msg_practice">Öva lite till, så sitter det snart!</string>
+    <string name="msg_ok">Bra kämpat!</string>
+    <string name="msg_practice">Det här blir bättre för varje pass.</string>
 </resources>

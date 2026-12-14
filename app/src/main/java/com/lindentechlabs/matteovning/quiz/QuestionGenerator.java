@@ -12,15 +12,20 @@ public final class QuestionGenerator {
     }
 
     public Question next(Difficulty difficulty, List<Operation> operations) {
+        if (difficulty == null) throw new IllegalArgumentException("Svårighetsgrad saknas");
         if (operations == null || operations.isEmpty()) {
             throw new IllegalArgumentException("Minst ett räknesätt krävs");
         }
-        Operation op = operations.get(random.nextInt(operations.size()));
+        return next(difficulty, operations.get(random.nextInt(operations.size())));
+    }
+
+    public Question next(Difficulty d, Operation op) {
         switch (op) {
-            case ADD: return addition(difficulty);
-            case SUBTRACT: return subtraction(difficulty);
-            case MULTIPLY: return multiplication(difficulty);
-            case DIVIDE: return division(difficulty);
+            case ADD: return addition(d);
+            case SUBTRACT: return subtraction(d);
+            case MULTIPLY: return multiplication(d);
+            case DIVIDE: return division(d);
+            case POWER: return power(d);
             default: throw new IllegalStateException("Okänt räknesätt: " + op);
         }
     }
@@ -75,6 +80,26 @@ public final class QuestionGenerator {
                 break;
         }
         return new Question(divisor * quotient, divisor, Operation.DIVIDE);
+    }
+
+    private Question power(Difficulty d) {
+        int roll = random.nextInt(100);
+        switch (d) {
+            case EASY:
+                // Kvadrater 1²–10²
+                return new Question(between(1, 10), 2, Operation.POWER);
+            case MEDIUM:
+                if (roll < 55) return new Question(between(2, 15), 2, Operation.POWER);   // kvadrater
+                if (roll < 85) return new Question(between(2, 6), 3, Operation.POWER);    // kuber
+                return new Question(between(2, 20), between(0, 1), Operation.POWER);       // x⁰ och x¹
+            default:
+                if (roll < 30) return new Question(between(11, 25), 2, Operation.POWER);  // större kvadrater
+                if (roll < 50) return new Question(between(2, 10), 3, Operation.POWER);   // kuber
+                if (roll < 70) return new Question(2, between(4, 12), Operation.POWER);   // tvåpotenser
+                if (roll < 85) return new Question(10, between(0, 6), Operation.POWER);   // tiopotenser
+                if (roll < 95) return new Question(3, between(3, 7), Operation.POWER);    // trepotenser
+                return new Question(between(2, 99), between(0, 1), Operation.POWER);
+        }
     }
 
     private int between(int min, int max) {

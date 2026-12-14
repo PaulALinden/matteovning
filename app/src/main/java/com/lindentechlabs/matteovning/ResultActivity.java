@@ -1,18 +1,20 @@
 package com.lindentechlabs.matteovning;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import com.lindentechlabs.matteovning.quiz.Operation;
 import com.lindentechlabs.matteovning.quiz.Question;
 import com.lindentechlabs.matteovning.quiz.QuizSession;
+import com.lindentechlabs.matteovning.quiz.QuizSettings;
 import java.util.List;
 
 /** Sammanfattning efter ett pass, med de uppgifter som blev fel. */
-public class ResultActivity extends Activity {
+public class ResultActivity extends BaseActivity {
     private static final String EXTRA_SESSION = "session";
 
     public static Intent intent(Context context, QuizSession session) {
@@ -29,38 +31,68 @@ public class ResultActivity extends Activity {
             finish();
             return;
         }
-
+        QuizSettings settings = session.settings();
         int percent = session.percentCorrect();
-        ((TextView) findViewById(R.id.textScore))
-                .setText(getString(R.string.result_score, session.correctCount(), session.size()));
-        ((TextView) findViewById(R.id.textPercent))
-                .setText(getString(R.string.result_percent, percent));
-        ((TextView) findViewById(R.id.textMessage)).setText(messageFor(percent));
 
-        StringBuilder details = new StringBuilder(session.settings().difficulty().label()).append("  ·  ");
-        for (Operation op : session.settings().operations()) details.append(op.symbol()).append(' ');
-        ((TextView) findViewById(R.id.textDetails)).setText(details.toString().trim());
+        ((TextView) findViewById(R.id.textTitle)).setText(messageFor(percent));
+        String level = settings.isReview() ? getString(R.string.review_label) : settings.difficulty().label();
+        ((TextView) findViewById(R.id.textSubtitle))
+                .setText(level + "  ·  " + MathText.operations(settings.operations()));
+        ((ScoreRingView) findViewById(R.id.ring))
+                .setScore(session.correctCount(), session.size(), getString(R.string.result_ring_label));
+        ((TextView) findViewById(R.id.textPercent)).setText(getString(R.string.percent, percent));
+        ((TextView) findViewById(R.id.textAvgTime)).setText(MathText.seconds(session.averageMillis()));
+        ((TextView) findViewById(R.id.textBestStreak)).setText(String.valueOf(session.bestStreak()));
 
-        List<Integer> mistakes = session.mistakeIndices();
-        TextView textMistakes = findViewById(R.id.textMistakes);
+        renderMistakes(session);
+
+        List<Question> mistakes = session.mistakes();
+        Button review = findViewById(R.id.buttonReviewMistakes);
         if (mistakes.isEmpty()) {
-            findViewById(R.id.labelMistakes).setVisibility(View.GONE);
-            textMistakes.setVisibility(View.GONE);
+            review.setVisibility(View.GONE);
         } else {
-            StringBuilder sb = new StringBuilder();
-            for (int i : mistakes) {
-                Question q = session.question(i);
-                if (sb.length() > 0) sb.append('\n');
-                sb.append(getString(R.string.mistake_line, q.text(), q.answer(), session.answerAt(i)));
-            }
-            textMistakes.setText(sb);
+            review.setText(getString(R.string.review_mistakes, mistakes.size()));
+            review.setOnClickListener(v -> {
+                startActivity(QuizActivity.intent(this, QuizSettings.review(mistakes, settings.difficulty())));
+                finish();
+            });
         }
-
         findViewById(R.id.buttonAgain).setOnClickListener(v -> {
-            startActivity(QuizActivity.intent(this, session.settings()));
+            startActivity(QuizActivity.intent(this, settings));
             finish();
         });
-        findViewById(R.id.buttonSettings).setOnClickListener(v -> finish());
+        findViewById(R.id.buttonHome).setOnClickListener(v -> finish());
+    }
+
+    private void renderMistakes(QuizSession session) {
+        List<Integer> mistakes = session.mistakeIndices();
+        LinearLayout container = findViewById(R.id.containerMistakes);
+        if (mistakes.isEmpty()) {
+            findViewById(R.id.labelMistakes).setVisibility(View.GONE);
+            container.setVisibility(View.GONE);
+            return;
+        }
+        float d = getResources().getDisplayMetrics().density;
+        for (int i : mistakes) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(0, (int) (8 * d), 0, (int) (8 * d));
+
+            TextView eq = new TextView(this);
+            eq.setText(MathText.equation(session.question(i)));
+            eq.setTextSize(20);
+            eq.setTypeface(getResources().getFont(R.font.nunito_bold));
+            row.addView(eq, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+
+            TextView yours = new TextView(this);
+            yours.setText(getString(R.string.you_answered, MathText.number(session.answerAt(i))));
+            yours.setTextColor(getColor(R.color.wrong));
+            yours.setTextSize(15);
+            row.addView(yours);
+
+            container.addView(row);
+        }
     }
 
     private int messageFor(int percent) {

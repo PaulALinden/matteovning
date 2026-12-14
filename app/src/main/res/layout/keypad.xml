@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <Button android:id="@+id/key1" style="@style/Key" android:text="1" />
+        <Button android:id="@+id/key2" style="@style/Key" android:text="2" />
+        <Button android:id="@+id/key3" style="@style/Key" android:text="3" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <Button android:id="@+id/key4" style="@style/Key" android:text="4" />
+        <Button android:id="@+id/key5" style="@style/Key" android:text="5" />
+        <Button android:id="@+id/key6" style="@style/Key" android:text="6" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <Button android:id="@+id/key7" style="@style/Key" android:text="7" />
+        <Button android:id="@+id/key8" style="@style/Key" android:text="8" />
+        <Button android:id="@+id/key9" style="@style/Key" android:text="9" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <Button android:id="@+id/keySign" style="@style/Key.Soft" android:contentDescription="@string/sign" android:text="±" />
+        <Button android:id="@+id/key0" style="@style/Key" android:text="0" />
+        <ImageButton
+            android:id="@+id/keyBackspace"
+            style="@style/Key.Soft"
+            android:contentDescription="@string/backspace"
+            android:src="@drawable/ic_backspace" />
+    </LinearLayout>
+</LinearLayout>
