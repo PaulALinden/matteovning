@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Matteövning</string>
+    <string name="subtitle">Öva aritmetik i din egen takt</string>
+    <string name="label_count">Antal uppgifter</string>
+    <string name="label_difficulty">Svårighetsgrad</string>
+    <string name="label_operations">Räknesätt</string>
+    <string name="start">Starta</string>
+    <string name="choose_operation">Välj minst ett räknesätt</string>
+    <string name="answer">Svara</string>
+    <string name="next">Nästa</string>
+    <string name="show_result">Visa resultat</string>
+    <string name="answer_hint">Ditt svar</string>
+    <string name="enter_answer">Skriv in ett heltal</string>
+    <string name="correct">Rätt! 👍</string>
+    <string name="wrong">Fel – rätt svar är %1$d</string>
+    <string name="progress">Uppgift %1$d av %2$d</string>
+    <string name="score">%1$d rätt</string>
+    <string name="result_title">Resultat</string>
+    <string name="result_score">%1$d / %2$d</string>
+    <string name="result_percent">%1$d %% rätt</string>
+    <string name="mistakes_title">Att öva mer på</string>
+    <string name="mistake_line">%1$s %2$d  (du svarade %3$d)</string>
+    <string name="play_again">Kör igen</string>
+    <string name="change_settings">Ändra inställningar</string>
+    <string name="msg_perfect">Perfekt, alla rätt! 🎉</string>
+    <string name="msg_great">Riktigt bra jobbat!</string>
+    <string name="msg_ok">Bra kämpat – fortsätt öva!</string>
+    <string name="msg_practice">Öva lite till, så sitter det snart!</string>
+</resources>
